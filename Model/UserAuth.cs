@@ -4,7 +4,7 @@ public class UserAuth
 {
     public string userid { get; private set; }
     public string email { get; private set; }
-    public string passwordHash { get; private set; }
+    public string password { get; private set; }
     public string roles { get; private set; } = String.Empty;
     
     public IEnumerable<string> Roles => roles.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(r => r.Trim());
@@ -31,4 +31,10 @@ public class UserResponseDTO
         this.token = "Token bonito";
         this.roles = userAuth.roles;
     }
+}
+
+public class UserLoginRequestDTO
+{
+    public string email { get; set; }
+    public string password { get; set; }
 }
